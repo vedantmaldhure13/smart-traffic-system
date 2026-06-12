@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0e17;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f1520;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2d42;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3a52;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(15, 21, 32, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 160, 0.08);
+  border-radius: 12px;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(0, 229, 160, 0.2);
+  box-shadow: 0 0 30px rgba(0, 229, 160, 0.05);
+}
+
+/* Glow text */
+.glow-green {
+  text-shadow: 0 0 20px rgba(0, 229, 160, 0.4);
+}
+.glow-red {
+  text-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+}
+.glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+.glow-orange {
+  text-shadow: 0 0 20px rgba(255, 159, 67, 0.4);
+}
+
+/* Traffic light glow */
+.light-glow-red {
+  box-shadow: 0 0 15px 5px rgba(255, 71, 87, 0.6), 0 0 30px 10px rgba(255, 71, 87, 0.3);
+}
+.light-glow-amber {
+  box-shadow: 0 0 15px 5px rgba(255, 159, 67, 0.6), 0 0 30px 10px rgba(255, 159, 67, 0.3);
+}
+.light-glow-green {
+  box-shadow: 0 0 15px 5px rgba(0, 229, 160, 0.6), 0 0 30px 10px rgba(0, 229, 160, 0.3);
+}
+
+/* Gradient backgrounds */
+.bg-gradient-dark {
+  background: linear-gradient(180deg, #0a0e17 0%, #0f1520 100%);
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0, 229, 160, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 160, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #1a2435;
+  border-radius: 3px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00e5a0;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 229, 160, 0.4);
+  transition: all 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(0, 229, 160, 0.6);
+}
+
+/* Zebra crossing stripes */
+.zebra-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.15) 0px,
+    rgba(255,255,255,0.15) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+.zebra-stripes-v {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.15) 0px,
+    rgba(255,255,255,0.15) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* Pulse animation for rush hour */
+@keyframes rush-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 71, 87, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 71, 87, 0.6); }
+}
+.rush-pulse {
+  animation: rush-pulse 1.5s ease-in-out infinite;
+}
+
+/* Road markings */
+.road-dashes {
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0px,
+    rgba(255, 255, 255, 0.3) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+.road-dashes-h {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.3) 0px,
+    rgba(255, 255, 255, 0.3) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+
+/* Graph edge animation */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+.edge-animated {
+  animation: dash-flow 1s linear infinite;
+}
+
+/* Trace log styling */
+.trace-explore { border-left: 3px solid #00e5a0; }
+.trace-prune { border-left: 3px solid #ff4757; }
+.trace-update { border-left: 3px solid #00d4ff; }
